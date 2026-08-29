@@ -29,12 +29,12 @@ WHAT IT DOES:
       years (including the "counter moves into the .json name" duplicate case).
     - Groups Live Photo pairs (same base filename, image + video) so they
       count as one timeline item.
-    - Writes everything into <output_folder> renamed like:
-          0001_2023-06-14.jpg
-          0002_2023-06-14.jpg
+    - Writes everything into <output_folder> renamed by capture timestamp:
+          2023-06-14_091502.jpg
+          2023-06-14_091530.jpg
       so importing that folder into your NLE in name order == chronological
-      order, regardless of the original filenames. (The leading index keeps
-      order and uniqueness when several items share a date.)
+      order, regardless of the original filenames. (If two items share the
+      same second, a _2/_3 suffix is added so nothing overwrites.)
     - For converted HEIC, bakes EXIF rotation into the pixels so editors that
       ignore the EXIF orientation flag still show the photo upright.
 """
@@ -187,7 +187,6 @@ def main():
 
     items.sort(key=lambda x: x[0])
 
-    width = max(4, len(str(len(items))))
     fallbacks = sum(1 for it in items if it[1] == 'mtime')
     print(f"Found {len(items)} chronological items.")
     if fallbacks:
@@ -197,10 +196,16 @@ def main():
     if not args.dry_run:
         out_dir.mkdir(parents=True, exist_ok=True)
 
-    for i, (ts, source, primary, extras) in enumerate(items, start=1):
-        prefix = str(i).zfill(width)
-        date_str = datetime.fromtimestamp(ts).strftime('%Y-%m-%d')
-        base_name = f"{prefix}_{date_str}"
+    used_names = set()
+    for ts, source, primary, extras in items:
+        base_name = datetime.fromtimestamp(ts).strftime('%Y-%m-%d_%H%M%S')
+        # No index anymore, so guarantee uniqueness if two items share a second.
+        if base_name in used_names:
+            n = 2
+            while f"{base_name}_{n}" in used_names:
+                n += 1
+            base_name = f"{base_name}_{n}"
+        used_names.add(base_name)
         flag = '' if source == 'json' else '  [no sidecar: used mtime]'
 
         is_heic = primary.suffix.lower() in {'.heic', '.heif'}

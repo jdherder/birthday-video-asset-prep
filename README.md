@@ -22,7 +22,7 @@ them in the right order.
 
 **Google Takeout** exports the whole album at once with a `.json` sidecar per
 file that carries the real capture time (`photoTakenTime`). This script reads
-those timestamps, sorts everything, renames each file with a zero-padded index,
+those timestamps, sorts everything, renames each file by its capture timestamp,
 and converts HEIC → JPEG in one pass. Because editors import a folder in
 filename order, name order then *is* chronological order.
 
@@ -59,15 +59,15 @@ python3 sort_and_convert_photos.py "path/to/extracted/takeout" "path/to/output"
 You'll get a flat folder like:
 
 ```
-0001_2023-06-14.jpg
-0002_2023-06-14.jpg
-0003_2023-06-15.mp4
+2023-06-14_091502.jpg
+2023-06-14_091530.jpg
+2023-06-15_143310.mp4
 ...
 ```
 
-The leading index is what puts the folder in chronological order (and keeps
-names unique when several items share a date); the date is there so you can
-read the capture day at a glance.
+Each file is named by its capture timestamp (`YYYY-MM-DD_HHMMSS`), so sorting
+the folder by name is chronological order. If two items were captured in the
+same second, a `_2` / `_3` suffix is added so nothing overwrites.
 
 Drag the whole output folder into iMovie or Resolve, sort by name, and it's in
 order.
