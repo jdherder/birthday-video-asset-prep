@@ -44,13 +44,16 @@ filename order, name order then *is* chronological order.
 Install the dependencies (Python 3.8+):
 
 ```bash
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 ```
+
+> On macOS the commands are `python3` / `pip3` (plain `python` usually isn't
+> installed). On Windows you'll typically use `python` / `pip` instead.
 
 Run it, pointing at the extracted Takeout folder and an output folder:
 
 ```bash
-python sort_and_convert_photos.py "path/to/extracted/takeout" "path/to/output"
+python3 sort_and_convert_photos.py "path/to/extracted/takeout" "path/to/output"
 ```
 
 You'll get a flat folder like:
@@ -76,10 +79,10 @@ order.
 
 ```bash
 # Mac / iMovie: keep HEIC as-is, but also pull in the Live Photo clips
-python sort_and_convert_photos.py takeout/ output/ --no-convert-heic --keep-live-video
+python3 sort_and_convert_photos.py takeout/ output/ --no-convert-heic --keep-live-video
 
 # Preview the ordering first, write nothing
-python sort_and_convert_photos.py takeout/ output/ --dry-run
+python3 sort_and_convert_photos.py takeout/ output/ --dry-run
 ```
 
 ## Notes & gotchas

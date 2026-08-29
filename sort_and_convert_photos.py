@@ -7,11 +7,12 @@ each Takeout .json sidecar, not filenames) and converts HEIC -> JPEG so the
 files drop straight into iMovie / DaVinci Resolve.
 
 SETUP:
-    pip install -r requirements.txt
-        (or: pip install pillow pillow-heif)
+    pip3 install -r requirements.txt
+        (or: pip3 install pillow pillow-heif)
+    (On macOS use python3/pip3; on Windows "python"/"pip" usually work.)
 
 USAGE:
-    python sort_and_convert_photos.py <takeout_folder> <output_folder> [options]
+    python3 sort_and_convert_photos.py <takeout_folder> <output_folder> [options]
 
     Options:
       --keep-live-video   Also export the .mov/.mp4 half of Live Photos
