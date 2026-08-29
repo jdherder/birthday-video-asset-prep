@@ -30,10 +30,11 @@ WHAT IT DOES:
     - Groups Live Photo pairs (same base filename, image + video) so they
       count as one timeline item.
     - Writes everything into <output_folder> renamed like:
-          0001_2023-06-14_091502.jpg
-          0002_2023-06-14_091530.jpg
+          0001_2023-06-14.jpg
+          0002_2023-06-14.jpg
       so importing that folder into your NLE in name order == chronological
-      order, regardless of the original filenames.
+      order, regardless of the original filenames. (The leading index keeps
+      order and uniqueness when several items share a date.)
     - For converted HEIC, bakes EXIF rotation into the pixels so editors that
       ignore the EXIF orientation flag still show the photo upright.
 """
@@ -198,7 +199,7 @@ def main():
 
     for i, (ts, source, primary, extras) in enumerate(items, start=1):
         prefix = str(i).zfill(width)
-        date_str = datetime.fromtimestamp(ts).strftime('%Y-%m-%d_%H%M%S')
+        date_str = datetime.fromtimestamp(ts).strftime('%Y-%m-%d')
         base_name = f"{prefix}_{date_str}"
         flag = '' if source == 'json' else '  [no sidecar: used mtime]'
 

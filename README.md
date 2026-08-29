@@ -59,11 +59,15 @@ python3 sort_and_convert_photos.py "path/to/extracted/takeout" "path/to/output"
 You'll get a flat folder like:
 
 ```
-0001_2023-06-14_091502.jpg
-0002_2023-06-14_091530.jpg
-0003_2023-06-14_094410.mp4
+0001_2023-06-14.jpg
+0002_2023-06-14.jpg
+0003_2023-06-15.mp4
 ...
 ```
+
+The leading index is what puts the folder in chronological order (and keeps
+names unique when several items share a date); the date is there so you can
+read the capture day at a glance.
 
 Drag the whole output folder into iMovie or Resolve, sort by name, and it's in
 order.
