@@ -1,0 +1,20 @@
+# Your actual photos/videos never belong in the repo
+Takeout/
+takeout*/
+input/
+output/
+*.zip
+*.HEIC
+*.heic
+*.MOV
+*.mov
+*.mp4
+*.jpg
+*.jpeg
+*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
